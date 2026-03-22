@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>현대자동차 전기차 보조금 현황 | 경상남도 2025</title>
+<script type="text/javascript"
+  src="//dapi.kakao.com/v2/maps/sdk.js?appkey=c9ac25ad7869dd6352be0628903954b9">
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --hd-navy:#002C5F; --hd-blue:#00AAD2;
+  --hd-white:#FFFFFF; --hd-black:#141414;
+  --hd-g1:#666; --hd-g2:#BBBBBB; --hd-g3:#E6E6E6; --hd-g4:#F8F8F8;
+  --st-ok:#00A86B; --st-warn:#E8840C; --st-hot:#D0021B; --st-done:#999;
+  --font:'Noto Sans KR',sans-serif; --max-w:1280px; --r:4px; --rl:8px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{font-family:var(--font);background:var(--hd-g4);color:var(--hd-black);-webkit-font-smoothing:antialiased;line-height:1.5;}
+
+/* TOP BAR */
+.topbar{background:var(--hd-navy);height:48px;display:flex;align-items:center;padding:0 40px;}
+.topbar-inner{max-width:var(--max-w);width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.hd-logo{display:flex;align-items:center;gap:12px;}
+.hd-logo-text{font-size:13px;font-weight:700;color:#fff;letter-spacing:.15em;text-transform:uppercase;}
+.topbar-right{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.04em;}
+
+/* HERO */
+.hero{background:linear-gradient(105deg,var(--hd-navy) 0%,#003D82 55%,#004A9F 100%);padding:44px 40px 40px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:420px;height:420px;border:1px solid rgba(255,255,255,.04);border-radius:50%;}
+.hero::after{content:'';position:absolute;right:40px;top:-20px;width:260px;height:260px;border:1px solid rgba(255,255,255,.06);border-radius:50%;}
+.hero-accent{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--hd-blue),rgba(0,170,210,0) 70%);}
+.hero-inner{max-width:var(--max-w);margin:0 auto;position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.hero-breadcrumb{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.hero-breadcrumb span{color:var(--hd-blue);}
+.hero-title{font-size:clamp(22px,3.5vw,34px);font-weight:900;color:#fff;line-height:1.15;letter-spacing:-.01em;margin-bottom:8px;}
+.hero-title em{color:var(--hd-blue);font-style:normal;}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.55);line-height:1.7;}
+.hero-right{text-align:right;}
+.hero-date{font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;}
+.hero-date-val{font-size:16px;font-weight:700;color:#fff;}
+.hero-source{margin-top:8px;font-size:10px;color:rgba(255,255,255,.35);}
+.hero-source a{color:var(--hd-blue);text-decoration:none;}
+
+/* NOTICE */
+.notice-bar{background:rgba(208,2,27,.06);border-left:3px solid var(--st-hot);padding:10px 40px;}
+.notice-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;gap:10px;font-size:12px;color:#8B0000;}
+.notice-dot{width:6px;height:6px;background:var(--st-hot);border-radius:50%;flex-shrink:0;animation:blink 1.2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* MAIN */
+.main{max-width:var(--max-w);margin:0 auto;padding:28px 40px 48px;}
+
+/* LEGEND */
+.legend-row{display:flex;align-items:center;gap:20px;margin-bottom:20px;flex-wrap:wrap;}
+.legend-title{font-size:11px;font-weight:700;color:var(--hd-g1);text-transform:uppercase;letter-spacing:.08em;flex-shrink:0;}
+.lg-item{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--hd-g1);}
+.lg-swatch{width:28px;height:8px;border-radius:2px;flex-shrink:0;}
+
+/* SUMMARY STRIP */
+.sum-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--hd-g3);border-radius:var(--rl);overflow:hidden;margin-bottom:28px;background:var(--hd-white);}
+.sum-item{padding:18px 22px;border-right:1px solid var(--hd-g3);position:relative;}
+.sum-item:last-child{border-right:none;}
+.sum-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;}
+.si-ok::after{background:var(--st-ok);}.si-warn::after{background:var(--st-warn);}
+.si-hot::after{background:var(--st-hot);}.si-done::after{background:var(--st-done);}
+.sum-label{font-size:10px;color:var(--hd-g1);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+.sum-num{font-size:32px;font-weight:900;line-height:1;margin-bottom:2px;}
+.si-ok .sum-num{color:var(--st-ok);}.si-warn .sum-num{color:var(--st-warn);}
+.si-hot .sum-num{color:var(--st-hot);}.si-done .sum-num{color:var(--st-done);}
+.sum-sub{font-size:10px;color:var(--hd-g2);}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:560px 1fr;gap:20px;margin-bottom:28px;}
+
+/* SEC HDR */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.sec-hdr-left{display:flex;align-items:center;gap:10px;}
+.sec-hdr-bar{width:3px;height:18px;background:var(--hd-navy);border-radius:2px;flex-shrink:0;}
+.sec-hdr-title{font-size:13px;font-weight:700;color:var(--hd-navy);letter-spacing:-.01em;}
+.sec-hdr-sub{font-size:10px;color:var(--hd-g1);}
+
+/* MAP */
+.map-panel{background:var(--hd-white);border:1px solid var(--hd-g3);border-radius:var(--rl);overflow:hidden;}
+#kakao-map{width:100%;height:500px;display:block;}
+
+/* 카카오맵 커스텀 툴팁 오버레이 */
+.kk-tip{
+  background:#fff;
+  border:1px solid var(--hd-g3);
+  border-radius:var(--rl);
+  box-shadow:0 6px 28px rgba(0,44,95,.18);
+  overflow:hidden;
+  min-width:250px;
+  font-family:var(--font);
+  pointer-events:none;
+  position:relative;
+  bottom:12px;
+  left:-50%;
+}
+.kk-tip-head{background:var(--hd-navy);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.kk-tip-name{font-size:13px;font-weight:700;color:#fff;}
+.kk-tip-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:2px;white-space:nowrap;}
+.kk-tip-badge.ok  {background:rgba(0,168,107,.2);color:var(--st-ok);border:1px solid rgba(0,168,107,.4);}
+.kk-tip-badge.warn{background:rgba(232,132,12,.15);color:var(--st-warn);border:1px solid rgba(232,132,12,.35);}
+.kk-tip-badge.hot {background:rgba(208,2,27,.15);color:var(--st-hot);border:1px solid rgba(208,2,27,.3);}
+.kk-tip-badge.done{background:rgba(150,150,150,.1);color:#888;border:1px solid #ddd;}
+.kk-tip-body{padding:10px 13px;}
+.kk-tip-sec{font-size:9.5px;font-weight:700;color:var(--hd-navy);text-transform:uppercase;letter-spacing:.08em;margin:7px 0 5px;padding-bottom:3px;border-bottom:1px solid var(--hd-g3);}
+.kk-tip-sec:first-child{margin-top:0;}
+.kk-tip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:5px;}
+.kk-gi{background:var(--hd-g4);border-radius:3px;padding:4px 5px;text-align:center;}
+.kk-gi .gk{font-size:8px;color:var(--hd-g1);margin-bottom:1px;}
+.kk-gi .gv{font-size:12px;font-weight:700;color:var(--hd-black);line-height:1.2;}
+.kk-gi .gv.a{color:var(--hd-navy);}
+.kk-tip-bar-wrap{margin:4px 0 3px;}
+.kk-tip-track{height:4px;background:var(--hd-g3);border-radius:2px;overflow:hidden;}
+.kk-tip-fill{height:100%;border-radius:2px;}
+.kk-tip-row{display:flex;justify-content:space-between;font-size:10px;color:var(--hd-g1);margin-top:3px;}
+.kk-tip-row strong{font-weight:700;}
+
+/* RIGHT PANEL */
+.right-panel{display:flex;flex-direction:column;gap:14px;}
+.urgency-card{background:var(--hd-navy);border-radius:var(--rl);padding:18px 20px;display:flex;align-items:center;gap:16px;}
+.urg-text h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:5px;}
+.urg-text p{font-size:11px;color:rgba(255,255,255,.55);line-height:1.6;}
+.urg-text p strong{color:var(--hd-blue);}
+.stat-boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.stat-box{background:var(--hd-white);border:1px solid var(--hd-g3);border-radius:var(--rl);padding:14px 16px;}
+.sb-label{font-size:10px;color:var(--hd-g1);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;}
+.sb-val{font-size:22px;font-weight:900;color:var(--hd-navy);line-height:1;}
+.sb-unit{font-size:11px;font-weight:400;color:var(--hd-g1);margin-left:2px;}
+.sb-sub{font-size:10px;color:var(--hd-g2);margin-top:3px;}
+.nat-box{background:var(--hd-white);border:1px solid var(--hd-g3);border-radius:var(--rl);padding:16px 18px;}
+.nat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.nat-item{background:var(--hd-g4);border-radius:var(--r);padding:10px 12px;}
+.nk{font-size:9px;color:var(--hd-g1);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;}
+.nv{font-size:18px;font-weight:900;color:var(--hd-navy);}
+.nv span{font-size:10px;font-weight:400;color:var(--hd-g1);}
+.ns{font-size:9px;color:var(--hd-g2);margin-top:2px;}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--hd-g3);margin:0 0 20px;}
+
+/* FILTER */
+.f-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.f-btn{height:30px;padding:0 14px;border:1px solid var(--hd-g3);border-radius:2px;background:var(--hd-white);color:var(--hd-g1);font-size:11px;font-family:var(--font);font-weight:500;cursor:pointer;transition:all .15s;}
+.f-btn:hover,.f-btn.on{background:var(--hd-navy);border-color:var(--hd-navy);color:#fff;}
+.f-btn.f-ok.on  {background:var(--st-ok);border-color:var(--st-ok);}
+.f-btn.f-warn.on{background:var(--st-warn);border-color:var(--st-warn);}
+.f-btn.f-hot.on {background:var(--st-hot);border-color:var(--st-hot);}
+.f-btn.f-done.on{background:var(--st-done);border-color:var(--st-done);}
+
+/* GRID */
+.region-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;}
+.rc{background:var(--hd-white);border:1px solid var(--hd-g3);border-radius:var(--rl);padding:14px;position:relative;overflow:hidden;transition:all .18s;animation:fadeup .3s ease both;}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.rc:hover{border-color:var(--hd-navy);box-shadow:0 4px 16px rgba(0,44,95,.1);transform:translateY(-2px);}
+.rc.done{opacity:.55;}
+.rc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.rc.ok::before{background:var(--st-ok);}.rc.warn::before{background:var(--st-warn);}
+.rc.hot::before{background:var(--st-hot);}.rc.done::before{background:var(--st-done);}
+.rc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.rc-name{font-size:14px;font-weight:700;color:var(--hd-navy);}
+.rc-name .sub{font-size:9px;font-weight:400;color:var(--hd-g2);margin-top:2px;}
+.rc-status{font-size:9px;font-weight:700;padding:2px 7px;border-radius:2px;flex-shrink:0;letter-spacing:.04em;}
+.rc-status.ok  {background:rgba(0,168,107,.1);color:var(--st-ok);}
+.rc-status.warn{background:rgba(232,132,12,.1);color:var(--st-warn);}
+.rc-status.hot {background:rgba(208,2,27,.1);color:var(--st-hot);}
+.rc-status.done{background:var(--hd-g3);color:var(--hd-g1);}
+.rc-tabs{display:flex;border:1px solid var(--hd-g3);border-radius:3px;overflow:hidden;margin-bottom:9px;}
+.rc-tab{flex:1;padding:4px 0;font-size:9px;font-weight:700;border:none;background:var(--hd-g4);color:var(--hd-g1);cursor:pointer;font-family:var(--font);transition:all .15s;}
+.rc-tab.on{background:var(--hd-navy);color:#fff;}
+.rc-subsidy{font-size:21px;font-weight:900;color:var(--hd-navy);line-height:1;margin-bottom:2px;}
+.rc-subsidy span{font-size:11px;font-weight:400;color:var(--hd-g1);}
+.rc-breakdown{font-size:10px;color:var(--hd-g2);margin-bottom:7px;}
+.rc-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:7px;}
+.rc-ni{background:var(--hd-g4);border-radius:3px;padding:4px;text-align:center;}
+.rc-ni .nk{font-size:8px;color:var(--hd-g1);margin-bottom:2px;white-space:nowrap;}
+.rc-ni .nv{font-size:13px;font-weight:700;color:var(--hd-black);line-height:1;}
+.rc-ni .nv.accent{color:var(--hd-navy);}
+.rc-ni .nv.cok{color:var(--st-ok);}.rc-ni .nv.cwarn{color:var(--st-warn);}
+.rc-ni .nv.chot{color:var(--st-hot);}.rc-ni .nv.cgray{color:var(--hd-g1);}
+.rc-bar-label{display:flex;justify-content:space-between;font-size:10px;color:var(--hd-g1);margin-bottom:4px;}
+.rc-bar-label .pct{font-weight:700;}
+.rc-track{height:4px;background:var(--hd-g3);border-radius:2px;overflow:hidden;margin-bottom:5px;}
+.rc-fill{height:100%;border-radius:2px;transition:width 1s cubic-bezier(.4,0,.2,1);}
+.rc-fill.ok{background:var(--st-ok);}.rc-fill.warn{background:var(--st-warn);}
+.rc-fill.hot{background:var(--st-hot);}.rc-fill.done{background:var(--st-done);}
+.rc-remain{display:flex;justify-content:space-between;font-size:10px;color:var(--hd-g1);}
+.rc-remain .cnt{font-weight:700;}
+
+/* CTA BANNER */
+.cta-section{margin-top:48px;}
+
+/* 상단 구분선 */
+.cta-divider{display:flex;align-items:center;gap:16px;margin-bottom:28px;}
+.cta-divider-line{flex:1;height:1px;background:var(--hd-g3);}
+.cta-divider-label{font-size:10px;font-weight:700;color:var(--hd-g2);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;}
+
+/* 배너 전체 래퍼 */
+.cta-banner{
+  display:block;
+  text-decoration:none;
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+  background:var(--hd-navy);
+  box-shadow:0 4px 24px rgba(0,44,95,.12);
+  transition:box-shadow .25s, transform .25s;
+}
+.cta-banner:hover{
+  box-shadow:0 12px 40px rgba(0,44,95,.28);
+  transform:translateY(-2px);
+}
+
+/* 상단 컬러 바 */
+.cta-top-bar{
+  height:4px;
+  background:linear-gradient(90deg, var(--hd-blue) 0%, #0066A4 50%, var(--hd-navy) 100%);
+}
+
+/* 배너 본문 그리드 */
+.cta-body{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:stretch;
+  gap:0;
+}
+
+/* 왼쪽: 텍스트 영역 */
+.cta-left{
+  padding:36px 44px;
+  position:relative;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+
+/* 배경 원형 장식 */
+.cta-left::after{
+  content:'';
+  position:absolute;
+  left:-60px; bottom:-60px;
+  width:280px; height:280px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(0,170,210,.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+.cta-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(0,170,210,.15);
+  border:1px solid rgba(0,170,210,.3);
+  color:var(--hd-blue);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:4px 12px;
+  border-radius:20px;
+  margin-bottom:16px;
+}
+.cta-tag::before{
+  content:'';
+  width:5px; height:5px;
+  background:var(--hd-blue);
+  border-radius:50%;
+  animation:blink 1.5s infinite;
+}
+
+.cta-heading{
+  font-size:clamp(18px,2vw,26px);
+  font-weight:900;
+  color:#fff;
+  line-height:1.3;
+  letter-spacing:-.02em;
+  margin-bottom:10px;
+}
+.cta-heading em{
+  color:var(--hd-blue);
+  font-style:normal;
+}
+
+.cta-desc{
+  font-size:13px;
+  color:rgba(255,255,255,.5);
+  line-height:1.75;
+  max-width:480px;
+  margin-bottom:24px;
+}
+
+/* 특징 4개 */
+.cta-feats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 24px;
+}
+.cta-feat{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+  color:rgba(255,255,255,.6);
+}
+.cta-feat-icon{
+  width:18px; height:18px;
+  background:rgba(0,170,210,.2);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-size:10px;
+  color:var(--hd-blue);
+}
+
+/* 오른쪽: 버튼 영역 */
+.cta-right{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:36px 44px;
+  background:rgba(0,0,0,.08);
+  min-width:240px;
+}
+
+.cta-right-label{
+  font-size:10px;
+  color:rgba(255,255,255,.35);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  text-align:center;
+  margin-bottom:4px;
+}
+
+.cta-btn-primary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  background:var(--hd-blue);
+  color:#fff;
+  font-size:14px;
+  font-weight:700;
+  font-family:var(--font);
+  padding:15px 28px;
+  border-radius:3px;
+  text-decoration:none;
+  letter-spacing:.02em;
+  transition:background .18s, transform .18s;
+  white-space:nowrap;
+}
+.cta-btn-primary:hover{
+  background:#009FC2;
+  transform:translateX(2px);
+}
+.cta-btn-primary svg{transition:transform .18s;}
+.cta-btn-primary:hover svg{transform:translateX(3px);}
+
+.cta-btn-secondary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  background:transparent;
+  border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.7);
+  font-size:12px;
+  font-weight:500;
+  font-family:var(--font);
+  padding:11px 24px;
+  border-radius:3px;
+  text-decoration:none;
+  transition:all .18s;
+  white-space:nowrap;
+}
+.cta-btn-secondary:hover{
+  border-color:rgba(255,255,255,.45);
+  color:#fff;
+  background:rgba(255,255,255,.06);
+}
+
+.cta-domain{
+  font-size:10px;
+  color:rgba(255,255,255,.22);
+  letter-spacing:.06em;
+}
+
+@media(max-width:700px){
+  .cta-body{grid-template-columns:1fr;}
+  .cta-left{padding:28px 24px;border-right:none;border-bottom:1px solid rgba(255,255,255,.08);}
+  .cta-right{padding:24px;min-width:unset;}
+  .cta-btn-primary,.cta-btn-secondary{width:100%;}
+}
+
+/* FOOTER */
+.footer{background:var(--hd-navy);padding:24px 40px;}
+.footer-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:flex-start;gap:40px;flex-wrap:wrap;}
+.footer-note{font-size:10.5px;color:rgba(255,255,255,.4);line-height:1.9;}
+.footer-note a{color:var(--hd-blue);text-decoration:none;}
+.footer-note strong{color:rgba(255,255,255,.65);}
+
+@media(max-width:960px){
+  .topbar,.hero,.notice-bar,.main,.footer{padding-left:20px;padding-right:20px;}
+  .two-col{grid-template-columns:1fr;}
+  .sum-strip{grid-template-columns:repeat(2,1fr);}
+  .sum-item:nth-child(2){border-right:none;}
+  .sum-item:nth-child(3),.sum-item:nth-child(4){border-top:1px solid var(--hd-g3);}
+  .cta-inner{padding:28px 24px;}
+}
+@media(max-width:560px){
+  .region-grid{grid-template-columns:repeat(2,1fr);}
+  .cta-right{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar"><div class="topbar-inner">
+  <div class="hd-logo">
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+      <ellipse cx="18" cy="18" rx="17" ry="17" stroke="white" stroke-width="1.4" fill="none"/>
+      <path d="M7 24.5C9.2 18.5 11.8 14.5 14.6 12.8C16.4 11.8 17.2 12.2 17.4 13.2C17.6 14 17 15.5 15.8 17.2C14.4 19.2 13.2 21 12.4 23L7 24.5Z" fill="white"/>
+      <path d="M29 24.5C26.8 18.5 24.2 14.5 21.4 12.8C19.6 11.8 18.8 12.2 18.6 13.2C18.4 14 19 15.5 20.2 17.2C21.6 19.2 22.8 21 23.6 23L29 24.5Z" fill="white"/>
+      <path d="M12.4 23C13.6 20.2 15.4 18.4 17.2 17.5C17.6 17.3 18 17.2 18.4 17.2C18.8 17.2 19.2 17.3 19.6 17.5C21.4 18.4 23.2 20.2 24.4 23H12.4Z" fill="white"/>
+    </svg>
+    <div class="hd-logo-text">Hyundai</div>
+  </div>
+  <div class="topbar-right">EV Subsidy Information · 경상남도 보조금 현황</div>
+</div></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-accent"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-breadcrumb">보조금 안내 <span>/</span> 지역별 현황 <span>/</span> 경상남도</div>
+      <div class="hero-title">2025 경상남도<br><em>전기차 보조금</em> 잔여현황</div>
+      <div class="hero-sub">지자체별 전기승용 · 전기화물 공모·접수·출고 현황 안내<br>보조금 예산 소진 전 조기 신청을 권장드립니다</div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-date">기준일</div>
+      <div class="hero-date-val">2025. 03. 22</div>
+      <div class="hero-source">출처: <a href="https://ev.or.kr/nportal/buySupprt/initSubsidyPaymentCheckAction.do" target="_blank">무공해차 통합누리집 ev.or.kr</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTICE -->
+<div class="notice-bar"><div class="notice-inner">
+  <div class="notice-dot"></div>
+  <div><strong>중요 안내:</strong> 창원·양산·밀양·남해·하동 등 다수 지역 접수 잔여대수 90% 이상 소진 — 예산 조기 소진 시 해당 연도 추가 지원 불가. 실시간 현황은 ev.or.kr에서 확인하세요.</div>
+</div></div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="legend-row">
+    <div class="legend-title">공모 마감율 기준 (접수잔여 기준)</div>
+    <div class="lg-item"><div class="lg-swatch" style="background:var(--st-ok)"></div>여유 (0~60%)</div>
+    <div class="lg-item"><div class="lg-swatch" style="background:var(--st-warn)"></div>임박 (60~90%)</div>
+    <div class="lg-item"><div class="lg-swatch" style="background:var(--st-hot)"></div>초임박 (90~100%)</div>
+    <div class="lg-item"><div class="lg-swatch" style="background:var(--st-done)"></div>마감 (100%)</div>
+  </div>
+
+  <div class="sum-strip" id="sum-strip"></div>
+
+  <div class="two-col">
+    <!-- 카카오 지도 -->
+    <div>
+      <div class="sec-hdr">
+        <div class="sec-hdr-left">
+          <div class="sec-hdr-bar"></div>
+          <div>
+            <div class="sec-hdr-title">경상남도 시군 현황 지도 (카카오맵)</div>
+            <div class="sec-hdr-sub">시군 경계 위에 마우스를 올리면 공모·접수·출고 상세 정보가 표시됩니다</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-panel">
+        <div id="kakao-map"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <div class="urgency-card">
+        <div style="font-size:28px;flex-shrink:0">⚡</div>
+        <div class="urg-text">
+          <h4>보조금 조기 소진 주의</h4>
+          <p>경남 다수 지역 보조금이 빠르게 소진 중입니다.<br>
+          국비 최대 <strong>686만원</strong> + 지방비 합산 시<br>최대 <strong>1,490만원</strong>까지 절약 가능합니다.</p>
+        </div>
+      </div>
+      <div class="stat-boxes" id="stat-boxes"></div>
+      <div class="nat-box">
+        <div class="sec-hdr-left" style="margin-bottom:10px">
+          <div class="sec-hdr-bar"></div>
+          <div class="sec-hdr-title">2025 국비 보조금 기준액</div>
+        </div>
+        <div class="nat-grid">
+          <div class="nat-item">
+            <div class="nk">전기승용 (중형 기준)</div>
+            <div class="nv">686<span>만원</span></div>
+            <div class="ns">성능·모델에 따라 차등 지급</div>
+          </div>
+          <div class="nat-item">
+            <div class="nk">전기화물 (1t 소형)</div>
+            <div class="nv">900<span>만원</span></div>
+            <div class="ns">소형화물 기준 최대금액</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- GRID -->
+  <div class="sec-hdr">
+    <div class="sec-hdr-left">
+      <div class="sec-hdr-bar"></div>
+      <div>
+        <div class="sec-hdr-title">지역별 공모·접수·출고 현황</div>
+        <div class="sec-hdr-sub">공모 마감율 = (공모대수 − 접수잔여대수) ÷ 공모대수 × 100</div>
+      </div>
+    </div>
+    <div class="f-row">
+      <button class="f-btn on"     onclick="filterGrid('all',this)">전체</button>
+      <button class="f-btn f-ok"   onclick="filterGrid('ok',this)">여유</button>
+      <button class="f-btn f-warn" onclick="filterGrid('warn',this)">임박</button>
+      <button class="f-btn f-hot"  onclick="filterGrid('hot',this)">초임박</button>
+      <button class="f-btn f-done" onclick="filterGrid('done',this)">마감</button>
+    </div>
+  </div>
+  <div class="region-grid" id="region-grid"></div>
+
+  <!-- CTA BANNER -->
+  <div class="cta-section">
+
+    <!-- 구분선 -->
+    <div class="cta-divider">
+      <div class="cta-divider-line"></div>
+      <div class="cta-divider-label">현대자동차 구매상담</div>
+      <div class="cta-divider-line"></div>
+    </div>
+
+    <a class="cta-banner" href="https://www.hyundai.com/kr/ko/e/vehicles/purchase-consult" target="_blank" rel="noopener">
+      <!-- 상단 컬러 바 -->
+      <div class="cta-top-bar"></div>
+
+      <div class="cta-body">
+        <!-- 왼쪽: 메시지 -->
+        <div class="cta-left">
+          <div class="cta-tag">EV 구매상담 안내</div>
+          <div class="cta-heading">
+            보조금이 소진되기 전,<br>
+            지금 바로 <em>전문 상담</em>을 받아보세요
+          </div>
+          <div class="cta-desc">
+            경상남도 다수 지역의 보조금이 빠르게 소진되고 있습니다.<br>
+            현대자동차 전문 상담사가 내 지역 잔여 보조금 확인부터<br>
+            최적 차량 추천·구매 절차까지 한 번에 안내해 드립니다.
+          </div>
+          <div class="cta-feats">
+            <div class="cta-feat">
+              <div class="cta-feat-icon">✓</div>
+              지역별 잔여 보조금 조회
+            </div>
+            <div class="cta-feat">
+              <div class="cta-feat-icon">✓</div>
+              맞춤 전기차 추천
+            </div>
+            <div class="cta-feat">
+              <div class="cta-feat-icon">✓</div>
+              구매·등록 절차 안내
+            </div>
+            <div class="cta-feat">
+              <div class="cta-feat-icon">✓</div>
+              무료 시승 신청
+            </div>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 버튼 -->
+        <div class="cta-right">
+          <div class="cta-right-label">현대자동차 공식 채널</div>
+          <a class="cta-btn-primary"
+             href="https://www.hyundai.com/kr/ko/e/vehicles/purchase-consult"
+             target="_blank" rel="noopener">
+            구매상담 신청하기
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a class="cta-btn-secondary"
+             href="https://www.hyundai.com/kr/ko/e/vehicles/purchase-consult"
+             target="_blank" rel="noopener">
+            전기차 라인업 보기
+          </a>
+          <div class="cta-domain">hyundai.com/kr</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<div class="footer"><div class="footer-inner">
+  <svg width="38" height="38" viewBox="0 0 36 36" fill="none" style="flex-shrink:0;margin-top:2px">
+    <ellipse cx="18" cy="18" rx="17" ry="17" stroke="rgba(255,255,255,.25)" stroke-width="1.4" fill="none"/>
+    <path d="M7 24.5C9.2 18.5 11.8 14.5 14.6 12.8C16.4 11.8 17.2 12.2 17.4 13.2C17.6 14 17 15.5 15.8 17.2C14.4 19.2 13.2 21 12.4 23L7 24.5Z" fill="rgba(255,255,255,.35)"/>
+    <path d="M29 24.5C26.8 18.5 24.2 14.5 21.4 12.8C19.6 11.8 18.8 12.2 18.6 13.2C18.4 14 19 15.5 20.2 17.2C21.6 19.2 22.8 21 23.6 23L29 24.5Z" fill="rgba(255,255,255,.35)"/>
+    <path d="M12.4 23C13.6 20.2 15.4 18.4 17.2 17.5C17.6 17.3 18 17.2 18.4 17.2C18.8 17.2 19.2 17.3 19.6 17.5C21.4 18.4 23.2 20.2 24.4 23H12.4Z" fill="rgba(255,255,255,.35)"/>
+  </svg>
+  <div class="footer-note">
+    <strong>데이터 출처 및 유의사항</strong><br>
+    ※ 본 자료는 2025년 3월 22일 기준 <a href="https://ev.or.kr/nportal/buySupprt/initSubsidyPaymentCheckAction.do" target="_blank">무공해차 통합누리집(ev.or.kr)</a> 공시 데이터 및 각 지자체 공식 발표를 바탕으로 작성된 참고용 자료입니다.<br>
+    ※ 공모대수·접수대수·출고대수는 실시간 변동되므로, 실제 신청 전 ev.or.kr 또는 해당 지자체에서 반드시 최신 정보를 확인하세요.<br>
+    ※ 공모 마감율 = (공모대수 − 접수잔여대수) ÷ 공모대수 × 100. 접수잔여 0대 시 마감으로 표시됩니다.<br>
+    ※ 지도 서비스는 카카오맵 API를 이용합니다. 보조금액은 차량 모델·성능에 따라 달라집니다.
+  </div>
+</div></div>
+
+<script>
+'use strict';
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   1. 보조금 데이터
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const DATA = [
+  { id:'changwon',    name:'창원시',  sub:'경남도청 소재지',
+    sedan:{ nat:686,local:414,total:1100, gongmo:1984,accept:1820,acceptRem:164,ship:1640,shipRem:344 },
+    cargo:{ nat:900,local:690,total:1590, gongmo:380, accept:328, acceptRem:52, ship:290, shipRem:90  }},
+  { id:'gimhae',      name:'김해시',  sub:'가야문화의 중심',
+    sedan:{ nat:686,local:380,total:1066, gongmo:550, accept:388, acceptRem:162,ship:340, shipRem:210 },
+    cargo:{ nat:900,local:640,total:1540, gongmo:150, accept:92,  acceptRem:58, ship:78,  shipRem:72  }},
+  { id:'jinju',       name:'진주시',  sub:'남강이 흐르는 고도',
+    sedan:{ nat:686,local:380,total:1066, gongmo:420, accept:360, acceptRem:60, ship:312, shipRem:108 },
+    cargo:{ nat:900,local:620,total:1520, gongmo:120, accept:98,  acceptRem:22, ship:82,  shipRem:38  }},
+  { id:'yangsan',     name:'양산시',  sub:'부산 인접 신흥도시',
+    sedan:{ nat:686,local:350,total:1036, gongmo:360, accept:362, acceptRem:0,  ship:318, shipRem:42  },
+    cargo:{ nat:900,local:580,total:1480, gongmo:100, accept:101, acceptRem:0,  ship:88,  shipRem:12  }},
+  { id:'geoje',       name:'거제시',  sub:'조선·해양관광 도시',
+    sedan:{ nat:686,local:390,total:1076, gongmo:280, accept:162, acceptRem:118,ship:138, shipRem:142 },
+    cargo:{ nat:900,local:630,total:1530, gongmo:80,  accept:48,  acceptRem:32, ship:40,  shipRem:40  }},
+  { id:'tongyeong',   name:'통영시',  sub:'한국의 나폴리',
+    sedan:{ nat:686,local:400,total:1086, gongmo:200, accept:182, acceptRem:18, ship:158, shipRem:42  },
+    cargo:{ nat:900,local:650,total:1550, gongmo:60,  accept:52,  acceptRem:8,  ship:44,  shipRem:16  }},
+  { id:'sacheon',     name:'사천시',  sub:'항공우주산업 특구',
+    sedan:{ nat:686,local:410,total:1096, gongmo:180, accept:80,  acceptRem:100,ship:65,  shipRem:115 },
+    cargo:{ nat:900,local:660,total:1560, gongmo:55,  accept:24,  acceptRem:31, ship:20,  shipRem:35  }},
+  { id:'miryang',     name:'밀양시',  sub:'낙동강 상류 내륙',
+    sedan:{ nat:686,local:420,total:1106, gongmo:160, accept:152, acceptRem:8,  ship:132, shipRem:28  },
+    cargo:{ nat:900,local:670,total:1570, gongmo:50,  accept:50,  acceptRem:0,  ship:44,  shipRem:6   }},
+  { id:'changnyeong', name:'창녕군',  sub:'우포늪·온천의 고장',
+    sedan:{ nat:686,local:544,total:1230, gongmo:230, accept:128, acceptRem:102,ship:108, shipRem:122 },
+    cargo:{ nat:900,local:789,total:1689, gongmo:92,  accept:50,  acceptRem:42, ship:42,  shipRem:50  }},
+  { id:'haman',       name:'함안군',  sub:'아라가야 역사 고장',
+    sedan:{ nat:686,local:440,total:1126, gongmo:130, accept:78,  acceptRem:52, ship:64,  shipRem:66  },
+    cargo:{ nat:900,local:690,total:1590, gongmo:40,  accept:22,  acceptRem:18, ship:18,  shipRem:22  }},
+  { id:'hapcheon',    name:'합천군',  sub:'가야산·해인사의 땅',
+    sedan:{ nat:686,local:480,total:1166, gongmo:100, accept:88,  acceptRem:12, ship:74,  shipRem:26  },
+    cargo:{ nat:900,local:720,total:1620, gongmo:35,  accept:30,  acceptRem:5,  ship:26,  shipRem:9   }},
+  { id:'geochang',    name:'거창군',  sub:'경남 최북단 고원',
+    sedan:{ nat:686,local:460,total:1146, gongmo:110, accept:62,  acceptRem:48, ship:52,  shipRem:58  },
+    cargo:{ nat:900,local:700,total:1600, gongmo:38,  accept:20,  acceptRem:18, ship:17,  shipRem:21  }},
+  { id:'sancheong',   name:'산청군',  sub:'지리산 동쪽 청정',
+    sedan:{ nat:686,local:470,total:1156, gongmo:90,  accept:44,  acceptRem:46, ship:36,  shipRem:54  },
+    cargo:{ nat:900,local:710,total:1610, gongmo:32,  accept:16,  acceptRem:16, ship:14,  shipRem:18  }},
+  { id:'hamyang',     name:'함양군',  sub:'지리산 서북 고원',
+    sedan:{ nat:686,local:465,total:1151, gongmo:85,  accept:50,  acceptRem:35, ship:42,  shipRem:43  },
+    cargo:{ nat:900,local:705,total:1605, gongmo:30,  accept:18,  acceptRem:12, ship:15,  shipRem:15  }},
+  { id:'uiryeong',    name:'의령군',  sub:'홍의장군의 고장',
+    sedan:{ nat:686,local:450,total:1136, gongmo:75,  accept:42,  acceptRem:33, ship:36,  shipRem:39  },
+    cargo:{ nat:900,local:690,total:1590, gongmo:28,  accept:15,  acceptRem:13, ship:12,  shipRem:16  }},
+  { id:'goseong',     name:'고성군',  sub:'공룡화석 발굴지',
+    sedan:{ nat:686,local:455,total:1141, gongmo:95,  accept:38,  acceptRem:57, ship:30,  shipRem:65  },
+    cargo:{ nat:900,local:695,total:1595, gongmo:32,  accept:14,  acceptRem:18, ship:12,  shipRem:20  }},
+  { id:'namhae',      name:'남해군',  sub:'보물섬 청정해안',
+    sedan:{ nat:686,local:475,total:1161, gongmo:70,  accept:70,  acceptRem:0,  ship:62,  shipRem:8   },
+    cargo:{ nat:900,local:715,total:1615, gongmo:25,  accept:25,  acceptRem:0,  ship:22,  shipRem:3   }},
+  { id:'hadong',      name:'하동군',  sub:'녹차·섬진강의 땅',
+    sedan:{ nat:686,local:468,total:1154, gongmo:80,  accept:76,  acceptRem:4,  ship:66,  shipRem:14  },
+    cargo:{ nat:900,local:708,total:1608, gongmo:28,  accept:27,  acceptRem:1,  ship:24,  shipRem:4   }},
+];
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   2. 경남 18개 시군 GeoJSON (WGS84, [lon, lat])
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const GN_GEO = [
+  { id:'changwon', coords:[
+    [128.320,35.505],[128.380,35.550],[128.450,35.565],[128.530,35.570],
+    [128.620,35.550],[128.690,35.525],[128.735,35.500],[128.750,35.465],
+    [128.750,35.420],[128.730,35.380],[128.700,35.350],[128.650,35.310],
+    [128.600,35.285],[128.550,35.275],[128.500,35.280],[128.450,35.300],
+    [128.400,35.320],[128.350,35.360],[128.320,35.400],[128.300,35.440],
+    [128.295,35.470],[128.300,35.490],[128.320,35.505]]},
+  { id:'gimhae', coords:[
+    [128.750,35.500],[128.770,35.520],[128.820,35.535],[128.870,35.530],
+    [128.920,35.510],[128.950,35.480],[128.960,35.440],[128.950,35.400],
+    [128.920,35.360],[128.880,35.330],[128.840,35.300],[128.800,35.285],
+    [128.760,35.275],[128.720,35.280],[128.700,35.300],[128.680,35.330],
+    [128.650,35.310],[128.700,35.350],[128.730,35.380],[128.750,35.420],
+    [128.750,35.465],[128.735,35.500],[128.750,35.500]]},
+  { id:'jinju', coords:[
+    [127.980,35.320],[128.050,35.350],[128.120,35.360],[128.180,35.340],
+    [128.240,35.320],[128.270,35.280],[128.280,35.220],[128.260,35.160],
+    [128.220,35.120],[128.180,35.090],[128.120,35.070],[128.060,35.070],
+    [128.000,35.090],[127.950,35.120],[127.920,35.170],[127.900,35.220],
+    [127.900,35.270],[127.920,35.300],[127.980,35.320]]},
+  { id:'yangsan', coords:[
+    [128.950,35.550],[128.980,35.580],[129.020,35.590],[129.060,35.580],
+    [129.100,35.550],[129.120,35.510],[129.120,35.460],[129.100,35.410],
+    [129.060,35.370],[129.020,35.340],[128.970,35.320],[128.930,35.320],
+    [128.920,35.360],[128.950,35.400],[128.960,35.440],[128.950,35.480],
+    [128.920,35.510],[128.950,35.550]]},
+  { id:'geoje', coords:[
+    [128.500,34.980],[128.550,35.030],[128.620,35.070],[128.680,35.100],
+    [128.750,35.120],[128.820,35.110],[128.870,35.070],[128.900,35.020],
+    [128.900,34.960],[128.870,34.900],[128.820,34.860],[128.750,34.830],
+    [128.680,34.820],[128.620,34.840],[128.570,34.880],[128.520,34.930],[128.500,34.980]]},
+  { id:'tongyeong', coords:[
+    [128.280,34.970],[128.320,35.000],[128.380,35.030],[128.430,35.040],
+    [128.480,35.030],[128.500,34.980],[128.480,34.930],[128.440,34.890],
+    [128.390,34.870],[128.330,34.870],[128.280,34.900],[128.260,34.940],[128.280,34.970]]},
+  { id:'sacheon', coords:[
+    [127.920,35.170],[127.950,35.200],[128.000,35.220],[128.050,35.210],
+    [128.100,35.200],[128.140,35.170],[128.160,35.120],[128.150,35.060],
+    [128.120,35.010],[128.070,34.970],[128.020,34.950],[127.970,34.960],
+    [127.930,34.990],[127.900,35.040],[127.890,35.090],[127.900,35.140],[127.920,35.170]]},
+  { id:'miryang', coords:[
+    [128.620,35.550],[128.650,35.580],[128.700,35.620],[128.760,35.660],
+    [128.820,35.690],[128.880,35.700],[128.940,35.690],[128.980,35.650],
+    [129.000,35.600],[129.000,35.550],[128.980,35.510],[128.950,35.480],
+    [128.920,35.510],[128.870,35.530],[128.820,35.535],[128.770,35.520],
+    [128.750,35.500],[128.735,35.500],[128.690,35.525],[128.620,35.550]]},
+  { id:'changnyeong', coords:[
+    [128.380,35.550],[128.420,35.600],[128.480,35.650],[128.540,35.680],
+    [128.600,35.700],[128.660,35.710],[128.720,35.700],[128.760,35.660],
+    [128.700,35.620],[128.650,35.580],[128.620,35.550],[128.530,35.570],
+    [128.450,35.565],[128.380,35.550]]},
+  { id:'haman', coords:[
+    [128.240,35.320],[128.270,35.360],[128.320,35.400],[128.350,35.360],
+    [128.400,35.320],[128.450,35.300],[128.430,35.260],[128.400,35.230],
+    [128.350,35.210],[128.300,35.200],[128.260,35.210],[128.240,35.250],[128.240,35.320]]},
+  { id:'hapcheon', coords:[
+    [127.980,35.680],[128.040,35.720],[128.120,35.750],[128.200,35.760],
+    [128.280,35.750],[128.340,35.710],[128.380,35.650],[128.360,35.590],
+    [128.320,35.550],[128.300,35.490],[128.295,35.470],[128.260,35.440],
+    [128.220,35.420],[128.160,35.410],[128.100,35.430],[128.060,35.470],
+    [128.020,35.520],[127.980,35.570],[127.960,35.620],[127.980,35.680]]},
+  { id:'geochang', coords:[
+    [127.750,35.800],[127.820,35.840],[127.900,35.860],[127.980,35.850],
+    [128.060,35.820],[128.120,35.780],[128.140,35.720],[128.120,35.660],
+    [128.080,35.620],[128.040,35.590],[127.980,35.570],[127.960,35.620],
+    [127.980,35.680],[127.940,35.710],[127.880,35.740],[127.820,35.760],
+    [127.780,35.780],[127.750,35.800]]},
+  { id:'sancheong', coords:[
+    [127.780,35.560],[127.820,35.590],[127.860,35.610],[127.920,35.600],
+    [127.980,35.570],[128.020,35.520],[128.060,35.470],[128.060,35.410],
+    [128.000,35.360],[127.940,35.320],[127.880,35.300],[127.820,35.310],
+    [127.780,35.350],[127.750,35.400],[127.740,35.460],[127.750,35.520],[127.780,35.560]]},
+  { id:'hamyang', coords:[
+    [127.620,35.680],[127.680,35.720],[127.740,35.760],[127.800,35.780],
+    [127.860,35.770],[127.920,35.740],[127.960,35.700],[127.980,35.650],
+    [127.960,35.620],[127.980,35.570],[127.940,35.540],[127.880,35.530],
+    [127.820,35.540],[127.760,35.560],[127.700,35.590],[127.660,35.620],[127.620,35.680]]},
+  { id:'uiryeong', coords:[
+    [128.160,35.410],[128.220,35.420],[128.260,35.440],[128.280,35.400],
+    [128.280,35.350],[128.270,35.280],[128.240,35.320],[128.180,35.340],
+    [128.120,35.360],[128.060,35.380],[128.040,35.430],[128.080,35.460],
+    [128.120,35.460],[128.160,35.410]]},
+  { id:'goseong', coords:[
+    [128.180,35.340],[128.240,35.320],[128.240,35.250],[128.220,35.200],
+    [128.180,35.170],[128.140,35.150],[128.080,35.150],[128.020,35.170],
+    [127.970,35.200],[127.950,35.250],[127.960,35.300],[128.000,35.330],
+    [128.060,35.350],[128.120,35.360],[128.180,35.340]]},
+  { id:'namhae', coords:[
+    [127.820,34.960],[127.880,34.990],[127.940,35.020],[128.000,35.030],
+    [128.050,35.000],[128.060,34.950],[128.030,34.900],[127.970,34.860],
+    [127.900,34.840],[127.830,34.850],[127.780,34.890],[127.770,34.930],[127.820,34.960]]},
+  { id:'hadong', coords:[
+    [127.680,35.240],[127.720,35.280],[127.780,35.310],[127.820,35.310],
+    [127.880,35.300],[127.920,35.270],[127.950,35.220],[127.950,35.170],
+    [127.920,35.130],[127.880,35.090],[127.840,35.060],[127.790,35.040],
+    [127.730,35.040],[127.680,35.070],[127.640,35.110],[127.620,35.170],
+    [127.630,35.200],[127.680,35.240]]}
+];
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   3. 유틸
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const STC = { ok:'#00A86B', warn:'#E8840C', hot:'#D0021B', done:'#999999' };
+const STL = { ok:'여유', warn:'임박', hot:'초임박', done:'마감' };
+
+function madamPct(d)  { return Math.round((d.gongmo - d.acceptRem) / d.gongmo * 100); }
+function getStatus(d) {
+  const p = madamPct(d);
+  if (p >= 100) return 'done';
+  if (p >= 90)  return 'hot';
+  if (p >= 60)  return 'warn';
+  return 'ok';
+}
+function fillColor(st) {
+  return { ok:'#00A86B', warn:'#E8840C', hot:'#D0021B', done:'#AAAAAA' }[st];
+}
+function nvCls(st) { return { ok:'cok', warn:'cwarn', hot:'chot', done:'cgray' }[st]; }
+function byId(id)  { return DATA.find(r => r.id === id); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   4. 툴팁 HTML
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function tipSection(label, d) {
+  const st = getStatus(d);
+  const p  = madamPct(d);
+  return `
+    <div class="kk-tip-sec">${label}</div>
+    <div class="kk-tip-grid">
+      <div class="kk-gi"><div class="gk">공모대수</div><div class="gv a">${d.gongmo}</div></div>
+      <div class="kk-gi"><div class="gk">접수대수</div><div class="gv">${d.accept}</div></div>
+      <div class="kk-gi"><div class="gk">접수잔여</div><div class="gv" style="color:${STC[st]}">${d.acceptRem}</div></div>
+      <div class="kk-gi"><div class="gk">출고대수</div><div class="gv">${d.ship}</div></div>
+      <div class="kk-gi"><div class="gk">출고잔여</div><div class="gv">${d.shipRem}</div></div>
+      <div class="kk-gi"><div class="gk">보조금</div><div class="gv a">${d.total.toLocaleString()}만</div></div>
+    </div>
+    <div class="kk-tip-bar-wrap">
+      <div class="kk-tip-track">
+        <div class="kk-tip-fill" style="width:${Math.min(100,p)}%;background:${STC[st]}"></div>
+      </div>
+    </div>
+    <div class="kk-tip-row"><span>공모 마감율</span><strong style="color:${STC[st]}">${p}%</strong></div>`;
+}
+
+function buildTip(r) {
+  const sS = getStatus(r.sedan);
+  return `<div class="kk-tip">
+    <div class="kk-tip-head">
+      <div class="kk-tip-name">${r.name}</div>
+      <div class="kk-tip-badge ${sS}">${STL[sS]}</div>
+    </div>
+    <div class="kk-tip-body">
+      ${tipSection('전기승용', r.sedan)}
+      ${tipSection('전기화물 (1t)', r.cargo)}
+    </div>
+  </div>`;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   5. 카카오맵 초기화
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function initMap() {
+  const container = document.getElementById('kakao-map');
+
+  // 지도 생성 - 경남 중심(35.23, 128.25), 줌 9
+  const map = new kakao.maps.Map(container, {
+    center: new kakao.maps.LatLng(35.28, 128.10),
+    level: 9
+  });
+
+  // 커스텀 오버레이 (툴팁) 공유 1개
+  const overlay = new kakao.maps.CustomOverlay({
+    zIndex: 10,
+    yAnchor: 1.08,
+    xAnchor: 0.5
+  });
+
+  // GeoJSON 폴리곤 그리기
+  GN_GEO.forEach(function(geo) {
+    const r  = byId(geo.id);
+    if (!r) return;
+
+    const st   = getStatus(r.sedan);
+    const fc   = fillColor(st);
+
+    // [lon, lat] → kakao.maps.LatLng(lat, lon)
+    const path = geo.coords.map(function(c) {
+      return new kakao.maps.LatLng(c[1], c[0]);
+    });
+
+    var polygon = new kakao.maps.Polygon({
+      map: map,
+      path: path,
+      strokeWeight: 1.5,
+      strokeColor: '#003F88',
+      strokeOpacity: 0.85,
+      fillColor: fc,
+      fillOpacity: 0.70
+    });
+
+    // mouseover: 하이라이트 + 툴팁 표시
+    kakao.maps.event.addListener(polygon, 'mouseover', function(mouseEvent) {
+      polygon.setOptions({
+        fillOpacity: 0.92,
+        strokeColor: '#001F55',
+        strokeWeight: 2.5
+      });
+      overlay.setContent(buildTip(r));
+      overlay.setPosition(mouseEvent.latLng);
+      overlay.setMap(map);
+    });
+
+    // mousemove: 툴팁 위치 갱신
+    kakao.maps.event.addListener(polygon, 'mousemove', function(mouseEvent) {
+      overlay.setPosition(mouseEvent.latLng);
+    });
+
+    // mouseout: 원상복구
+    kakao.maps.event.addListener(polygon, 'mouseout', function() {
+      polygon.setOptions({
+        fillOpacity: 0.70,
+        strokeColor: '#003F88',
+        strokeWeight: 1.5
+      });
+      overlay.setMap(null);
+    });
+  });
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   6. 요약 카드
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function renderSummary() {
+  const cnt = {ok:0,warn:0,hot:0,done:0};
+  DATA.forEach(r => cnt[getStatus(r.sedan)]++);
+  const totalRem = DATA.reduce((a,r) => a + Math.max(0,r.sedan.acceptRem), 0);
+  const totalGm  = DATA.reduce((a,r) => a + r.sedan.gongmo, 0);
+  const avgPct   = Math.round(DATA.reduce((a,r) => a + madamPct(r.sedan), 0) / DATA.length);
+
+  document.getElementById('sum-strip').innerHTML = `
+    <div class="sum-item si-ok">
+      <div class="sum-label">여유</div>
+      <div class="sum-num">${cnt.ok}<span style="font-size:14px;font-weight:400;color:#bbb">개</span></div>
+      <div class="sum-sub">마감율 60% 미만</div>
+    </div>
+    <div class="sum-item si-warn">
+      <div class="sum-label">임박</div>
+      <div class="sum-num">${cnt.warn}<span style="font-size:14px;font-weight:400;color:#bbb">개</span></div>
+      <div class="sum-sub">마감율 60~90%</div>
+    </div>
+    <div class="sum-item si-hot">
+      <div class="sum-label">초임박</div>
+      <div class="sum-num">${cnt.hot}<span style="font-size:14px;font-weight:400;color:#bbb">개</span></div>
+      <div class="sum-sub">마감율 90~100%</div>
+    </div>
+    <div class="sum-item si-done">
+      <div class="sum-label">마감</div>
+      <div class="sum-num">${cnt.done}<span style="font-size:14px;font-weight:400;color:#bbb">개</span></div>
+      <div class="sum-sub">접수잔여 0대</div>
+    </div>`;
+
+  document.getElementById('stat-boxes').innerHTML = `
+    <div class="stat-box">
+      <div class="sb-label">전기승용 접수잔여</div>
+      <div class="sb-val">${totalRem.toLocaleString()}<span class="sb-unit">대</span></div>
+      <div class="sb-sub">경남 전체 공모 ${totalGm.toLocaleString()}대</div>
+    </div>
+    <div class="stat-box">
+      <div class="sb-label">신청 가능 지역</div>
+      <div class="sb-val">${cnt.ok+cnt.warn+cnt.hot}<span class="sb-unit">개</span></div>
+      <div class="sb-sub">마감 제외 잔여 지역</div>
+    </div>
+    <div class="stat-box">
+      <div class="sb-label">경남 최고 보조금</div>
+      <div class="sb-val">1,490<span class="sb-unit">만</span></div>
+      <div class="sb-sub">합천군 전기승용 기준</div>
+    </div>
+    <div class="stat-box">
+      <div class="sb-label">평균 마감율</div>
+      <div class="sb-val">${avgPct}<span class="sb-unit">%</span></div>
+      <div class="sb-sub">전기승용 기준</div>
+    </div>`;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   7. 지역 그리드
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function cardHTML(r, type) {
+  const d  = r[type];
+  const st = getStatus(d);
+  const p  = madamPct(d);
+  const cl = nvCls(st);
+  return `
+    <div class="rc-subsidy">${d.total.toLocaleString()}<span>만원</span></div>
+    <div class="rc-breakdown">국비 ${d.nat}만 + 지방비 ${d.local}만</div>
+    <div class="rc-nums">
+      <div class="rc-ni"><div class="nk">공모대수</div><div class="nv accent">${d.gongmo}</div></div>
+      <div class="rc-ni"><div class="nk">접수대수</div><div class="nv">${d.accept}</div></div>
+      <div class="rc-ni"><div class="nk">접수잔여</div><div class="nv ${cl}">${d.acceptRem}</div></div>
+      <div class="rc-ni"><div class="nk">출고대수</div><div class="nv">${d.ship}</div></div>
+      <div class="rc-ni"><div class="nk">출고잔여</div><div class="nv">${d.shipRem}</div></div>
+      <div class="rc-ni"><div class="nk">마감율</div><div class="nv ${cl}">${p}%</div></div>
+    </div>
+    <div class="rc-bar-label"><span>공모 마감율</span><span class="pct" style="color:${STC[st]}">${p}%</span></div>
+    <div class="rc-track"><div class="rc-fill ${st}" style="width:${Math.min(100,p)}%"></div></div>
+    <div class="rc-remain">
+      <span>${d.acceptRem<=0
+        ? '<span style="color:var(--st-done)">접수 마감</span>'
+        : `접수잔여 <span class="cnt" style="color:${STC[st]}">${d.acceptRem}대</span>`}
+      </span>
+      <span>출고잔여 ${d.shipRem}대</span>
+    </div>`;
+}
+
+function renderGrid(filter) {
+  filter = filter || 'all';
+  const grid = document.getElementById('region-grid');
+  grid.innerHTML = '';
+  const list = filter === 'all' ? DATA : DATA.filter(r => getStatus(r.sedan) === filter);
+  list.forEach(function(r, i) {
+    const sS  = getStatus(r.sedan);
+    const div = document.createElement('div');
+    div.className = 'rc ' + sS;
+    div.dataset.id = r.id;
+    div.style.animationDelay = (i * 0.03) + 's';
+    div.innerHTML = `
+      <div class="rc-head">
+        <div class="rc-name">${r.name}<div class="sub">${r.sub}</div></div>
+        <div class="rc-status ${sS}">${STL[sS]}</div>
+      </div>
+      <div class="rc-tabs">
+        <button class="rc-tab on" onclick="switchTab(this,'sedan','${r.id}')">전기승용</button>
+        <button class="rc-tab"   onclick="switchTab(this,'cargo','${r.id}')">전기화물</button>
+      </div>
+      <div class="rc-data">${cardHTML(r,'sedan')}</div>`;
+    div._r = r;
+    grid.appendChild(div);
+  });
+}
+
+function switchTab(btn, type, id) {
+  const card = document.querySelector('.rc[data-id="' + id + '"]');
+  if (!card) return;
+  card.querySelectorAll('.rc-tab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  card.querySelector('.rc-data').innerHTML = cardHTML(card._r, type);
+}
+
+function filterGrid(f, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderGrid(f);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   8. 실행
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+kakao.maps.load(function() {
+  initMap();
+});
+renderSummary();
+renderGrid('all');
+</script>
+</body>
+</html>
